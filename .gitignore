@@ -1,0 +1,37 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editors and OS files
+.codebuddy/
+.workbuddy/
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Input images and generated analysis outputs
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.bmp
+*.csv
+*_Analysis_*.png
+*_Params_*.csv
+output/
+outputs/
+results/
+figures/
+
+# Runtime logs and local config
+*.log
+.env
+.env.*
+!.env.example

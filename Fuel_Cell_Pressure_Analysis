@@ -1,0 +1,45 @@
+digraph Fuel_Cell_Pressure_Analysis {
+	dpi=300 rankdir=TB size="8,10"
+	node [color="#343A40" fillcolor="#F8F9FA" fontname=SimHei fontsize=12 margin="0.2,0.1" shape=box style="filled, rounded"]
+	edge [arrowsize=0.8 color="#495057" fontname=SimHei fontsize=10]
+	A [label="获取压敏纸高分辨率扫描图
+(RGB 原始矩阵)" fillcolor="#E9ECEF" shape=parallelogram]
+	B [label="色彩空间降维:
+提取绿通道 (Green Channel) 矩阵"]
+	C [label="空间域形态学平滑:
+5×5 二维中值滤波去噪"]
+	D [label="光学信号反演:
+建立相对压力强度场矩阵"]
+	subgraph cluster_otsu {
+		color=gray fontname=SimHei fontsize=10 label="大津法 (Otsu) 自适应分割" style=dashed
+		E [label="类间方差最大化求解
+(最优阈值 T_otsu)"]
+		F [label="生成有效接触区掩码矩阵
+(Contact Mask)"]
+		E -> F
+	}
+	G [label="矩阵点乘与特征提取
+(仅保留有效接触区信号)"]
+	H1 [label="接触面积占比 (CAR)
+表征欧姆极化风险"]
+	H2 [label="统计学参数计算
+(均值 μ, 标准差 σ)"]
+	H3 [label="变异系数 (COV)
+评估全局压力均匀性"]
+	H4 [label="垂直向一维投影
+绘制空间压力剖面曲线"]
+	I [label="燃料电池装配接触性能综合诊断" color="#28A745" fillcolor="#D4EDDA" shape=Mrecord]
+	A -> B
+	B -> C
+	C -> D
+	D -> E [label=" 灰度直方图特征"]
+	D -> G [label=" 原始压力场"]
+	F -> G [label=" 掩码映射"]
+	G -> H1
+	G -> H2
+	H2 -> H3
+	G -> H4
+	H1 -> I
+	H3 -> I
+	H4 -> I
+}
